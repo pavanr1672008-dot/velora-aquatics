@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VELORA AQUATICS — Chennai's premier exotic freshwater aquarium studio. Rare certified specimens, turnkey Starphire nature aquariums, and white-glove maintenance." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VELORA AQUATICS | Luxury Freshwater Aquariums &amp; Rare Specimens — Chennai" />
+  <meta property="og:description" content="Bespoke Starphire nature aquariums, CITES-certified Asian Arowana, wild Discus, and white-glove aquatic stewardship in Chennai." />
+  <meta property="og:image" content="assets/sequence/frame-15.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VELORA AQUATICS | Luxury Freshwater Aquariums — Chennai" />
+  <meta name="twitter:description" content="An interactive 3D underwater sanctuary &amp; bespoke aquascaping studio in Alwarpet, Chennai." />
+  <meta name="twitter:image" content="assets/sequence/frame-15.jpg" />
+  <title>VELORA AQUATICS | Luxury Freshwater Aquariums &amp; Rare Specimens — Chennai</title>
+
+  <!-- Editorial & Modern Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Luxury Cinema Preloader -->
+  <div class="cinema-loader" id="cinemaLoader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-brand">VELORA AQUATICS</span>
+      <span class="loader-sub">Chennai · Exotic Freshwater &amp; Bespoke Aquascaping</span>
+      <div class="loader-bar"><span id="loaderProgress"></span></div>
+    </div>
+  </div>
+
+  <!-- 28-Frame Scroll-Scrubbed Underwater Cinema Canvas -->
+  <div class="cinema-stage" aria-hidden="true">
+    <canvas id="cinemaCanvas" class="cinema-canvas"></canvas>
+    <div class="cinema-vignette"></div>
+  </div>
+
+  <!-- GPU-Accelerated WebGL Caustics, 3D Depth Particles & Interactive Living Fish/Plants -->
+  <canvas id="gpuCaustics" class="gpu-canvas" aria-hidden="true"></canvas>
+  <canvas id="depthParticles" class="gpu-canvas" aria-hidden="true"></canvas>
+  <canvas id="aquariumLife" class="gpu-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Cinematic Scroll Progress Line -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#heroSection" class="brand" aria-label="Velora Aquatics Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.2" opacity="0.55" />
+            <path d="M9 19.5C12.5 14 20 12.5 27 16.5C22.5 19.5 16.5 22 9 19.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+            <path d="M27 16.5L30.5 13.5M27 16.5L30.5 19.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+            <circle cx="13.5" cy="17.2" r="1" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">VELORA AQUATICS</span>
+          <span class="brand-sub">Alwarpet · Chennai</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#aquascapes" class="nav-link">Commissions</a>
+        <a href="#philosophy" class="nav-link">Our Standard</a>
+        <a href="#studio" class="nav-link">Chennai Studio</a>
+        <a href="#enquire" class="btn btn-gold btn-sm">Book Consultation</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="#heroSection" class="mobile-link">Home</a>
+      <a href="#services" class="mobile-link">Services &amp; Sourcing</a>
+      <a href="#aquascapes" class="mobile-link">Bespoke Commissions</a>
+      <a href="#philosophy" class="mobile-link">The Velora Standard</a>
+      <a href="#studio" class="mobile-link">Chennai Studio</a>
+      <a href="#enquire" class="btn btn-gold mobile-cta">Book Consultation</a>
+    </nav>
+  </div>
+
+  <!-- Right-Edge Underwater Depth HUD -->
+  <aside class="depth-hud" id="depthHud" aria-label="Page sections">
+    <div class="depth-meter" aria-hidden="true">
+      <span id="depthValue">02m</span>
+    </div>
+    <button class="depth-dot active" data-target="#heroSection" title="Home"></button>
+    <button class="depth-dot" data-target="#services" title="Services &amp; Sourcing"></button>
+    <button class="depth-dot" data-target="#aquascapes" title="Bespoke Commissions"></button>
+    <button class="depth-dot" data-target="#philosophy" title="The Velora Standard"></button>
+    <button class="depth-dot" data-target="#studio" title="Chennai Studio"></button>
+  </aside>
+
+  <main>
+    <!-- Commercial Hero Section -->
+    <section class="hero cinema-chapter" id="heroSection" aria-label="Introduction">
+      <div class="hero-3d-stage" id="heroStage">
+        <div class="hero-light-beams" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <div class="hero-eyebrow reveal">
+            <span class="eyebrow-line"></span>
+            <span>Chennai's Luxury Freshwater Studio · By Appointment</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            Bespoke Aquariums &amp;<br />
+            <em>Rare Living Specimens</em>
+          </h1>
+
+          <p class="hero-lead reveal">
+            We design, engineer, and maintain architectural Starphire nature aquariums and ethically source show-grade Asian Arowana, wild Discus, and rare freshwater lineages for private residences and hospitality spaces across Chennai.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="#enquire" class="btn btn-gold">Book Private Consultation</a>
+            <a href="#services" class="btn btn-outline">Explore Our Services</a>
+            <a href="tel:+914424987654" class="hero-call-link">
+              <span>Concierge:</span> +91 44 2498 7654
+            </a>
+          </div>
+
+          <div class="hero-meta reveal">
+            <div class="meta-item">
+              <span class="meta-value">40+</span>
+              <span class="meta-label">Chennai Installations</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-value">14-Day</span>
+              <span class="meta-label">Quarantine Guarantee</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-value">100%</span>
+              <span class="meta-label">CITES &amp; F1 Lineages</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <div class="meta-item">
+              <span class="meta-value">Bi-Weekly</span>
+              <span class="meta-label">White-Glove Care</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#services" class="scroll-cue" aria-label="Scroll to services">
+        <span>Explore</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- Commercial Services & Capabilities -->
+    <section class="section services-section cinema-chapter" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-eyebrow">What We Do</p>
+            <h2 class="section-title">Turnkey Aquatic Architecture &amp; Sourcing</h2>
+          </div>
+          <p class="section-desc">
+            From custom glass engineering to rare specimen conditioning and ongoing maintenance, every detail is handled by our Alwarpet studio team.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <span class="service-num">01</span>
+            <h3>Private Specimen Sourcing</h3>
+            <p>
+              Direct-lineage procurement of microchipped 24K Golden Crossback Arowana, Rio Negro Discus, Orinoco Altum Angelfish, and rare L-number plecos—quarantined for 14 days before handover.
+            </p>
+            <a href="#enquire" class="btn-link enquire-specimen-btn" data-specimen="24K Golden Crossback Arowana">Request Stock List →</a>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-num">02</span>
+            <h3>Custom Starphire Installations</h3>
+            <p>
+              Architectural rimless aquariums built to your interior dimensions with concealed sump filtration, silent German pumps, programmable full-spectrum lighting, and custom cabinetry.
+            </p>
+            <a href="#enquire" class="btn-link enquire-specimen-btn" data-specimen="Bespoke Aquascape Commission">Plan Your Aquarium →</a>
+          </article>
+
+          <article class="service-card reveal">
+            <span class="service-num">03</span>
+            <h3>White-Glove Stewardship</h3>
+            <p>
+              Discreet bi-weekly visits across Chennai for RO remineralization, aquatic plant pruning, filter servicing, and proactive fish health monitoring—so your tank stays effortless.
+            </p>
+            <a href="#enquire" class="btn-link enquire-specimen-btn" data-specimen="General Studio Viewing">View Care Plans →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bespoke Aquascaping & Chennai Commissions -->
+    <section class="section aquascape-section cinema-chapter" id="aquascapes">
+      <div class="container aquascape-grid">
+        <div class="aquascape-visual reveal">
+          <div class="frame-luxury">
+            <img src="assets/sequence/frame-15.jpg" alt="Architectural rimless nature aquarium designed by Velora Aquatics" loading="lazy" />
+          </div>
+          <div class="visual-caption">
+            <span class="caption-label">Featured Commission</span>
+            <p>180 cm Starphire Rimless Biotope · Boat Club Road Residence, Chennai</p>
+          </div>
+        </div>
+
+        <div class="aquascape-content glass-panel reveal">
+          <p class="section-eyebrow">Recent Chennai Commissions</p>
+          <h2 class="section-title">Crafted for Villas, Penthouses &amp; Hospitality</h2>
+          <p class="body-copy">
+            We collaborate directly with homeowners, interior architects, and luxury developers to integrate living freshwater ecosystems into signature spaces.
+          </p>
+          <ul class="luxury-list">
+            <li>
+              <span class="list-num">01</span>
+              <div>
+                <strong>Boat Club Road · 180 cm Amazonian Biotope</strong>
+                <p>Custom teak-clad Starphire display housing wild Orinoco Altums, Heckel Discus, and driftwood botanicals.</p>
+              </div>
+            </li>
+            <li>
+              <span class="list-num">02</span>
+              <div>
+                <strong>Poes Garden · 24K Arowana Sanctuary</strong>
+                <p>210 cm reinforced low-iron enclosure with automated water-change plumbing and silent chiller loop.</p>
+              </div>
+            </li>
+            <li>
+              <span class="list-num">03</span>
+              <div>
+                <strong>East Coast Road · Resort Lobby Living Wall</strong>
+                <p>Dual-view planted nature aquarium engineered for natural coastal light and zero-glare reflection.</p>
+              </div>
+            </li>
+          </ul>
+          <a href="#enquire" class="btn btn-gold enquire-specimen-btn" data-specimen="Bespoke Aquascape Commission">Commission a Custom Build</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy / Process & Trust -->
+    <section class="section philosophy-section cinema-chapter" id="philosophy">
+      <div class="container">
+        <div class="section-header centered reveal">
+          <p class="section-eyebrow">The Velora Standard</p>
+          <h2 class="section-title">How We Deliver Effortless Excellence</h2>
+          <p class="section-desc">
+            Every project follows a transparent three-stage studio protocol backed by our live-arrival and water-stability commitment.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal">
+            <span class="pillar-index">01</span>
+            <h3>Site &amp; Design Brief</h3>
+            <p>On-site measurement in Chennai, structural load review, 3D aquascape concept, and species compatibility planning.</p>
+          </article>
+          <article class="pillar-card reveal">
+            <span class="pillar-index">02</span>
+            <h3>14-Day Quarantine</h3>
+            <p>While your aquarium cycles, your selected specimens are quarantined, de-wormed, and acclimated to Chennai RO chemistry.</p>
+          </article>
+          <article class="pillar-card reveal">
+            <span class="pillar-index">03</span>
+            <h3>Precision Installation</h3>
+            <p>White-glove delivery, hardscape sculpting, livestock introduction, and a tailored bi-weekly maintenance schedule.</p>
+          </article>
+          <article class="pillar-card reveal">
+            <span class="pillar-index">04</span>
+            <h3>Verified Provenance</h3>
+            <p>Microchip certificates for Asian Arowana and documented F1/sustainable lineages for every collector specimen.</p>
+          </article>
+        </div>
+
+        <!-- Client Testimonial Strip -->
+        <div class="testimonial-strip reveal">
+          <blockquote>
+            “Velora Aquatics transformed our living room on Boat Club Road. The clarity of the Starphire tank and the health of our Discus six months in is unmatched in Chennai.”
+          </blockquote>
+          <cite>— R. Subramanian, Private Collector · Boat Club Road, Chennai</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chennai Studio & Functional Enquiry -->
+    <section class="section studio-section cinema-chapter" id="studio">
+      <div class="container studio-grid">
+        <div class="studio-info glass-panel reveal">
+          <p class="section-eyebrow">Chennai Flagship Gallery</p>
+          <h2 class="section-title">Visit the Alwarpet Studio</h2>
+          <p class="body-copy">
+            Experience our show tanks and inspect current quarantined lineages in person. Private consultations are hosted Tuesday through Sunday.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-item">
+              <span class="contact-label">Showroom Address</span>
+              <p>14, Murray's Gate Road, Alwarpet<br />Chennai, Tamil Nadu 600018</p>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Service Coverage</span>
+              <p>Alwarpet · Boat Club · Poes Garden · Adyar · ECR · Anna Nagar</p>
+            </div>
+            <div class="contact-item">
+              <span class="contact-label">Hours &amp; Direct Concierge</span>
+              <p>
+                Tue – Sun · 11:00 AM – 7:30 PM IST<br />
+                <a href="tel:+914424987654" class="text-link">+91 44 2498 7654</a> ·
+                <a href="mailto:concierge@veloraaquatics.in" class="text-link">concierge@veloraaquatics.in</a>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="enquiry-panel reveal" id="enquire">
+          <div class="enquiry-header">
+            <p class="section-eyebrow">Private Concierge</p>
+            <h3>Book a Consultation or Request Stock</h3>
+            <p>Share your requirements below. Our senior aquarist responds within 24 hours.</p>
+          </div>
+
+          <form id="enquiryForm" class="enquiry-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g. Arvind Krishnan" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone / WhatsApp</label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98400 00000" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@domain.com" required />
+              </div>
+              <div class="form-group">
+                <label for="interest">Enquiry Type</label>
+                <select id="interest" name="interest">
+                  <option value="General Studio Viewing">Private Studio Viewing</option>
+                  <option value="Bespoke Aquascape Commission">Custom Aquarium Build</option>
+                  <option value="24K Golden Crossback Arowana">24K Golden Crossback Arowana</option>
+                  <option value="Rio Negro Heckel & Turquoise Discus">Rio Negro Heckel &amp; Turquoise Discus</option>
+                  <option value="Orinoco Wild Altum Angelfish">Orinoco Wild Altum Angelfish</option>
+                  <option value="L046 Imperial Zebra Pleco">L046 Imperial Zebra Pleco</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Project Details, Tank Size or Preferred Date</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tell us about your space in Chennai, desired tank dimensions, or specimen interest..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-gold">Request Consultation</button>
+              <a id="mailtoFallback" href="mailto:concierge@veloraaquatics.in?subject=Velora%20Aquatics%20Enquiry" class="btn-link">Or open in Email App →</a>
+            </div>
+
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">VELORA AQUATICS</span>
+        <p>Luxury Freshwater Aquariums &amp; Rare Specimens · Alwarpet, Chennai</p>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#aquascapes">Commissions</a>
+        <a href="#philosophy">Our Standard</a>
+        <a href="#studio">Chennai Studio</a>
+        <a href="#enquire">Book Consultation</a>
+      </div>
+      <p class="footer-copy">&copy; <span id="currentYear"></span> Velora Aquatics Chennai. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

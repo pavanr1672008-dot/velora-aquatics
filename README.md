@@ -1,2 +1,2 @@
 # velora-aquatics
-an aquarium website home page built using vibe coding in google antigravity 
+an aquarium website homepage built using vibe coding in google antigravity 
